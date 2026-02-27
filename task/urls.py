@@ -1,7 +1,9 @@
 from django.urls import path, include
 
 
-app_name = "task"
+
 urlpatterns = [
 
 ]
+
+app_name = "task"
