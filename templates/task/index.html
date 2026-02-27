@@ -5,16 +5,32 @@
 {% endblock %}
 
 {% block content %}
-  <h1>Todo list</h1>
-  <h3>All current tasks</h3>
+  <div class="card my-5">
+  <div class="card-body">
+  <h1>TODO list <a href="#" class="btn btn-primary float-right">Add task</a></h1>
+  <br>
   {% if task_list %}
-    <ul>
       {% for task in task_list %}
-        <li>{{ task.content }}</li>
-        <br>
+        <strong>{{ task.content }}
+          {% if task.is_done %}
+          <span class="text-success">Done</span>
+          <a href="#" class="btn btn-secondary float-right">Undo</a> {% else %}
+            <span class="text-danger">Not done</span>
+            <a href="#" class="btn btn-success float-right">Complete</a>
+
+        {% endif %} </strong>
+        <p>Created: {{ task.created_at }} {% if task.deadline %} <span style="color:#800000;">{{ task.deadline }}</span> {% endif %} </p>
+        <p class="text-secondary">Tags:
+        {% for tag in task.tags.all %}
+          {{ tag }}
+
+        {% endfor %}
+          <a href="#">Update</a> <a href="#">Delete</a></p>
+        <hr>
       {% endfor %}
-    </ul>
   {% else %}
     <p>There are no tasks yet!</p>
   {% endif %}
+  </div>
+  </div>
 {% endblock %}
