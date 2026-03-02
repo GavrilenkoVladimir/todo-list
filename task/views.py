@@ -1,7 +1,7 @@
 from django.http import HttpResponseRedirect
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.urls import reverse_lazy
-from django.views import generic
+from django.views import generic, View
 
 from task.models import Task, Tag
 
@@ -15,14 +15,12 @@ class TagListView(generic.ListView):
     model = Tag
 
 
-def change_status(request, pk):
-    task = Task.objects.get(id=pk)
-    if task.is_done:
-        task.is_done = False
-    else:
-        task.is_done = True
-    task.save()
-    return HttpResponseRedirect(reverse_lazy("task:index"))
+class ChangeStatusView(View):
+    def post(self, request, pk):
+        task = get_object_or_404(Task, pk=pk)
+        task.is_done = not task.is_done
+        task.save()
+        return HttpResponseRedirect(reverse_lazy("task:index"))
 
 
 class TaskCreateView(generic.CreateView):

@@ -1,7 +1,13 @@
 from task.views import (
-    index, TagListView, change_status, TaskCreateView, TaskUpdateView, TaskDeleteView, TagCreateView, TagUpdateView,
+    index,
+    TagListView,
+    TaskCreateView,
+    TaskUpdateView,
+    TaskDeleteView,
+    TagCreateView,
+    TagUpdateView,
     TagDeleteView,
-
+    ChangeStatusView,
 )
 
 from django.urls import path, include
@@ -16,9 +22,9 @@ urlpatterns = [
     path("<int:pk>/delete/", TaskDeleteView.as_view(), name="task_delete"),
     path("tags/", TagListView.as_view(), name="tag_list"),
     path("tags/create/", TagCreateView.as_view(), name="tag_create"),
-    path("tags/<int:pk>/", TagUpdateView.as_view(), name="tag_update"),
+    path("tags/<int:pk>/update/", TagUpdateView.as_view(), name="tag_update"),
     path("tags/<int:pk>/delete/", TagDeleteView.as_view(), name="tag_delete"),
-    path("<int:pk>/change_status", change_status, name="change_status"),
+    path("<int:pk>/change_status", ChangeStatusView.as_view(), name="change_status"),
 
 ]
 
